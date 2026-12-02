@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Endereço por CEP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <svg aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden;">
+        <symbol id="icon-map-pin" viewBox="0 0 24 24">
+            <path d="M12 22c3.5-4 7-8.1 7-12a7 7 0 1 0-14 0c0 3.9 3.5 8 7 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        </symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-hash" viewBox="0 0 24 24">
+            <path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-road" viewBox="0 0 24 24">
+            <path d="M9 3L7 21M15 3l2 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 21h16M6 3h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M12 6v2m0 4v2m0 4v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24">
+            <path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9.5 21v-5h5v5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        </symbol>
+        <symbol id="icon-city" viewBox="0 0 24 24">
+            <path d="M3 21h18M5 21V9l6-3v15M11 21V5l8-2v18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M8 12h.01M8 15h.01M14 9h.01M14 12h.01M17 9h.01M17 12h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-map" viewBox="0 0 24 24">
+            <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-check-circle" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M8 12.5l2.4 2.4L16 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="icon-heart" viewBox="0 0 24 24">
+            <path d="M12 20s-6.8-4.5-8.8-8.1C1.5 8.6 3.2 5 6.7 5c2.1 0 3.4 1.2 4.2 2.5C11.7 6.2 13 5 15.1 5c3.5 0 5.2 3.6 3.5 6.9C16.8 15.5 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </symbol>
+    </svg>
+
+    <main class="container">
+        <section class="card" aria-label="Consulta de CEP">
+            <header class="apresentacao">
+                <div class="hero-topo" aria-hidden="true">
+                    <span class="hero-pin hero-pin-esquerda"></span>
+                    <div class="hero-emblema">
+                        <svg class="icon hero-mapa"><use href="#icon-map"></use></svg>
+                        <span class="hero-pin-centro"><svg class="icon"><use href="#icon-map-pin"></use></svg></span>
+                    </div>
+                    <span class="hero-trilha"></span>
+                </div>
+                <h1>
+                    Consulta de <span class="destaque">CEP</span>
+                </h1>
+                <p class="subtitulo">Digite o CEP que deseja consultar e descubra o endereço completo!</p>
+                <span class="linha-destaque" aria-hidden="true"></span>
+            </header>
+
+            <form id="formulario" class="painel-busca">
+                <div class="pesquisa">
+                    <span class="campo-icone" aria-hidden="true">
+                        <svg class="icon"><use href="#icon-search"></use></svg>
+                    </span>
+                    <input
+                        type="text"
+                        id="cep"
+                        placeholder="Ex.: 01001-000"
+                        maxlength="9"
+                        autocomplete="postal-code"
+                    >
+                    <button type="submit" id="botaoBuscar">
+                        <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+                        <span>Buscar</span>
+                    </button>
+                </div>
+            </form>
+
+            <p id="mensagem" role="status" aria-live="polite"></p>
+
+            <section id="resultado" class="resultado" hidden>
+                <div class="resultado-conteudo">
+                    <div class="resultado-icone" aria-hidden="true">
+                        <svg class="icon"><use href="#icon-home"></use></svg>
+                    </div>
+                    <div class="resultado-linhas">
+                        <p><strong>CEP:</strong><span id="resultadoCep"></span></p>
+                        <p><strong>Logradouro:</strong><span id="logradouro"></span></p>
+                        <p><strong>Bairro:</strong><span id="bairro"></span></p>
+                        <p><strong>Cidade:</strong><span id="cidade"></span></p>
+                        <p><strong>Estado:</strong><span id="estado"></span></p>
+                    </div>
+                </div>
+            </section>
+        </section>
+        <footer>
+            <span class="rodape-linha" aria-hidden="true"></span>
+            <span class="rodape-texto"><svg class="icon"><use href="#icon-heart"></use></svg>ViaCEP · Consulta rápida e fácil!</span>
+            <span class="rodape-linha" aria-hidden="true"></span>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
