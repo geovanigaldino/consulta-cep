@@ -6,6 +6,8 @@
 
 :root {
     --bg-imagem: url("./fundo-cep.png");
+    --bg-imagem-pos: center center;
+    --bg-imagem-size: cover;
     --azul-900: #132d57;
     --azul-700: #1e4f97;
     --azul-600: #2060d9;
@@ -24,6 +26,7 @@
 
 body {
     min-height: 100vh;
+    min-height: 100dvh;
     font-family: "Segoe UI", Inter, Roboto, Arial, sans-serif;
     color: var(--azul-900);
     display: flex;
@@ -34,7 +37,7 @@ body {
     overflow-x: hidden;
     background:
         linear-gradient(rgba(238, 245, 255, 0.72), rgba(226, 238, 255, 0.72)),
-        var(--bg-imagem) center center / 100% auto no-repeat,
+        var(--bg-imagem) var(--bg-imagem-pos) / var(--bg-imagem-size) no-repeat,
         radial-gradient(circle at 50% -18%, #ffffff 0%, #ecf3ff 58%, #dfeafd 100%);
 }
 
@@ -46,13 +49,16 @@ body::after {
 .container {
     width: 100%;
     max-width: 980px;
+    margin: 0 auto;
     max-height: calc(100vh - clamp(20px, 5vw, 48px));
+    max-height: calc(100dvh - clamp(20px, 5vw, 48px));
     overflow: auto;
     position: relative;
     z-index: 1;
 }
 
 .card {
+    width: 100%;
     background: transparent;
     border-radius: 26px;
     padding: 25px 10px 14px;
@@ -183,6 +189,7 @@ h1 {
     display: flex;
     gap: 12px;
     position: relative;
+    align-items: stretch;
 }
 
 .campo-icone {
@@ -202,6 +209,7 @@ h1 {
 
 input {
     flex: 1;
+    width: 100%;
     min-width: 0;
     height: clamp(46px, 5.5vh, 56px);
     border: 3px solid #ceddf5;
@@ -394,6 +402,8 @@ button:disabled {
 
 .resultado-linhas span {
     color: #192f54;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 footer {
@@ -435,6 +445,16 @@ footer {
 }
 
 @media (max-width: 1024px) {
+    :root {
+        --bg-imagem-pos: center top;
+        --bg-imagem-size: cover;
+    }
+
+    .container {
+        max-height: none;
+        overflow: visible;
+    }
+
     input,
     button,
     #mensagem,
@@ -449,9 +469,57 @@ footer {
     }
 }
 
+@media (max-width: 900px) {
+    body {
+        align-items: flex-start;
+    }
+
+    .card {
+        padding: 20px 8px 12px;
+    }
+
+    .hero-trilha {
+        width: min(82vw, 620px);
+    }
+
+    .pesquisa {
+        flex-direction: column;
+    }
+
+    .campo-icone {
+        top: 22px;
+    }
+
+    button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .resultado-conteudo {
+        grid-template-columns: 1fr;
+    }
+
+    .resultado-icone {
+        border-right: none;
+        border-bottom: 2px solid #bfd2f3;
+        padding-bottom: 10px;
+    }
+}
+
 @media (max-width: 768px) {
+    :root {
+        --bg-imagem-pos: center top;
+        --bg-imagem-size: auto 100%;
+    }
+
     body {
         padding: 14px;
+        align-items: flex-start;
+    }
+
+    .container {
+        max-height: none;
+        overflow: visible;
     }
 
     .hero-pin-esquerda,
@@ -465,7 +533,6 @@ footer {
     }
 
     .pesquisa {
-        flex-direction: column;
         gap: 12px;
     }
 
@@ -489,13 +556,10 @@ footer {
     }
 
     .resultado-conteudo {
-        grid-template-columns: 1fr;
         gap: 10px;
     }
 
     .resultado-icone {
-        border-right: none;
-        border-bottom: 2px solid #bfd2f3;
         padding-bottom: 10px;
     }
 
@@ -508,6 +572,7 @@ footer {
     footer {
         font-size: 1rem;
         gap: 10px;
+        flex-wrap: wrap;
     }
 
     .rodape-linha {
@@ -516,6 +581,19 @@ footer {
 }
 
 @media (max-width: 420px) {
+    :root {
+        --bg-imagem-pos: center top;
+        --bg-imagem-size: auto 100%;
+    }
+
+    body {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 18px 4px 10px;
+    }
+
     h1 {
         font-size: 1.95rem;
     }
@@ -559,5 +637,30 @@ footer {
     .rodape-texto {
         font-size: 0.9rem;
         text-align: center;
+        white-space: normal;
+    }
+
+    .rodape-linha {
+        display: none;
+    }
+}
+
+@media (max-width: 340px) {
+    .painel-busca {
+        padding: 12px;
+    }
+
+    .campo-icone {
+        left: 16px;
+    }
+
+    input {
+        padding-left: 48px;
+    }
+
+    .resultado-linhas p {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding: 6px 0;
     }
 }
